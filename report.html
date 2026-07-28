@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="text-center mb-5">
+
+    Attendance Report
+
+</h1>
+
+{% if result %}
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-people-fill dashboard-icon"></i>
+
+                <h2>{{ result.total_students }}</h2>
+
+                <p>Total Students</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-person-check-fill dashboard-icon"></i>
+
+                <h2>{{ result.present_count }}</h2>
+
+                <p>Present</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-person-x-fill dashboard-icon"></i>
+
+                <h2>{{ result.absent_count }}</h2>
+
+                <p>Absent</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="my-5">
+
+<h3 class="mb-4">
+
+Detected Classroom Image
+
+</h3>
+
+<img
+    src="{{ url_for('output_image', filename=result.output_image.split('/')[-1]) }}"
+    class="img-fluid rounded shadow">
+
+<hr class="my-5">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h3 class="text-success">
+
+Present Students
+
+</h3>
+
+<ul class="list-group">
+
+{% for student in result.present_students %}
+
+<li class="list-group-item">
+
+<i class="bi bi-check-circle-fill text-success"></i>
+
+{{ student }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="col-md-6">
+
+<h3 class="text-danger">
+
+Absent Students
+
+</h3>
+
+<ul class="list-group">
+
+{% for student in result.absent_students %}
+
+<li class="list-group-item">
+
+<i class="bi bi-x-circle-fill text-danger"></i>
+
+{{ student }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="text-center">
+
+<a href="{{ url_for('download_csv') }}"
+class="btn btn-success btn-lg me-3">
+
+<i class="bi bi-file-earmark-spreadsheet"></i>
+
+Download CSV
+
+</a>
+
+<a href="{{ url_for('download_report') }}"
+class="btn btn-primary btn-lg me-3">
+
+<i class="bi bi-file-earmark-text"></i>
+
+Download Report
+
+</a>
+
+<a href="{{ url_for('download_image') }}"
+class="btn btn-dark btn-lg">
+
+<i class="bi bi-image-fill"></i>
+
+Download Image
+
+</a>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning text-center">
+
+<h3>
+
+No attendance report generated yet.
+
+</h3>
+
+<p>
+
+Go to <b>Attendance</b> and upload a classroom image first.
+
+</p>
+
+<a href="{{ url_for('attendance') }}"
+class="btn btn-primary">
+
+Go to Attendance
+
+</a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

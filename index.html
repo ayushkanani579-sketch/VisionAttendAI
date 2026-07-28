@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-6">
+
+            <h1 class="display-3 fw-bold">
+
+                VisionAttend AI
+
+            </h1>
+
+            <h4 class="text-primary mb-4">
+
+                AI-Powered Face Recognition
+                Attendance Management
+
+            </h4>
+
+            <p class="lead">
+
+                Automate classroom attendance using advanced
+                ArcFace facial recognition technology.
+
+            </p>
+
+            <p>
+                VisionAttend AI is an AI-powered attendance platform that combines ArcFace facial recognition, 
+                OpenCV, and Flask to automate classroom attendance. It allows administrators to register students with multiple images, 
+                train embeddings automatically, recognize faces from classroom photographs, and generate attendance records, reports, 
+                and annotated images through a modern web interface.
+                
+
+            </p>
+
+            <div class="mt-4">
+
+                <a href="{{ url_for('register') }}"
+                   class="btn btn-primary btn-lg me-3">
+
+                    Register Student
+
+                </a>
+
+                <a href="{{ url_for('attendance') }}"
+                   class="btn btn-success btn-lg">
+
+                    Mark Attendance
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6 text-center">
+
+            <img src="{{ url_for('static',
+            filename='images/hero.png') }}"
+
+                 class="img-fluid hero-image">
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="mt-5">
+
+    <h2 class="text-center mb-5">
+        Core Features
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card feature-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-person-plus-fill feature-icon"></i>
+
+                    <h4 class="mt-3">
+                        Register Students
+                    </h4>
+
+                    <p>
+                        Add multiple images for every student and automatically update embeddings.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card feature-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-camera-fill feature-icon"></i>
+
+                    <h4 class="mt-3">
+                        Mark Attendance
+                    </h4>
+
+                    <p>
+                        Upload a classroom image and let AI recognize every student automatically.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card feature-card">
+
+                <div class="card-body text-center">
+
+                    <i class="bi bi-file-earmark-bar-graph-fill feature-icon"></i>
+
+                    <h4 class="mt-3">
+                        Reports
+                    </h4>
+
+                    <p>
+                        Download attendance CSV, recognition image and attendance reports.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="mt-5">
+
+<h2 class="text-center mb-5">
+
+How It Works
+
+</h2>
+
+<div class="row text-center">
+
+<div class="col">
+
+<i class="bi bi-person-plus-fill process-icon"></i>
+
+<h5>Register</h5>
+
+</div>
+
+<div class="col">
+
+<i class="bi bi-cpu-fill process-icon"></i>
+
+<h5>Train</h5>
+
+</div>
+
+<div class="col">
+
+<i class="bi bi-camera-fill process-icon"></i>
+
+<h5>Recognize</h5>
+
+</div>
+
+<div class="col">
+
+<i class="bi bi-file-earmark-check-fill process-icon"></i>
+
+<h5>Report</h5>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="mt-5">
+
+    <h2 class="text-center mb-5">
+        Technology Stack
+    </h2>
+
+    <div class="row text-center">
+
+        <div class="col">
+
+            <i class="devicon-python-plain colored"></i>
+
+            <h6 class="mt-3">Python</h6>
+
+        </div>
+
+        <div class="col">
+
+            <i class="devicon-flask-original"></i>
+            <h6 class="mt-3">Flask</h6>
+
+        </div>
+
+        <div class="col">
+
+            <i class="devicon-opencv-plain colored"></i>
+            <h6 class="mt-3">OpenCV</h6>
+
+        </div>
+
+        <div class="col">
+
+            <i class="devicon-bootstrap-plain colored"></i>
+            <h6 class="mt-3">Bootstrap</h6>
+
+        </div>
+
+        <div class="col">
+
+            <i class="devicon-scikitlearn-plain colored"></i>
+            <h6 class="mt-3">Scikit-Learn</h6>
+        </div>
+        
+        
+        
+
+    </div>
+
+</section>
+
+
+           
+
+{% endblock %}

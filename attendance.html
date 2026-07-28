@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="register-card">
+
+<h1 class="text-center">
+
+Mark Attendance
+
+</h1>
+
+<p class="text-center text-muted mb-5">
+
+Upload a classroom image to start AI recognition.
+
+</p>
+
+<form method="POST"
+
+enctype="multipart/form-data">
+
+<div class="mb-4">
+
+<input
+
+type="file"
+
+class="form-control form-control-lg"
+
+id="classroom_image"
+
+name="classroom_image"
+
+accept=".jpg,.jpeg,.png"
+
+required>
+
+</div>
+
+<div class="text-center mb-4">
+
+<img
+
+id="attendancePreview"
+
+class="img-fluid rounded shadow"
+
+style="max-height:400px;display:none;">
+
+</div>
+
+<button
+
+class="btn btn-success btn-lg w-100">
+
+<i class="bi bi-camera-fill"></i>
+
+Start Recognition
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}
